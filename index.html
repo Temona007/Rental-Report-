@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentalIQ — Rental Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#" class="logo" data-nav="landing">
+      <span class="logo-mark">◆</span>
+      RentalIQ
+    </a>
+    <nav class="header-nav" id="headerNav" hidden>
+      <button type="button" class="btn-text" data-nav="analyze">New analysis</button>
+      <button type="button" class="btn-text" id="signOutBtn">Sign out</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- Login -->
+    <section class="view view--active" id="viewLogin" data-view="login">
+      <div class="panel panel--narrow panel--enter">
+        <p class="eyebrow">MVP preview</p>
+        <h1 class="title">Rental analysis in minutes</h1>
+        <p class="lede">Paste a listing URL, unlock a preview report for $3, upgrade for the full picture. Demo mode uses simulated payments and test data.</p>
+        <form class="form" id="loginForm" autocomplete="on">
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input type="email" name="email" id="loginEmail" value="demo@rentaliq.app" required />
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <input type="password" name="password" id="loginPassword" value="demo1234" required />
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>Sign in</span>
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </form>
+        <p class="fineprint">Prefilled for testing — click Sign in only.</p>
+      </div>
+    </section>
+
+    <!-- Analyzer flow -->
+    <section class="view" id="viewAnalyze" data-view="analyze">
+      <div class="panel panel--wide">
+        <div class="steps" role="navigation" aria-label="Progress">
+          <div class="step is-done" data-step-indicator="1"><span>1</span> URL</div>
+          <div class="step" data-step-indicator="2"><span>2</span> Pay $3</div>
+          <div class="step" data-step-indicator="3"><span>3</span> Preview</div>
+          <div class="step" data-step-indicator="4"><span>4</span> Upgrade</div>
+          <div class="step" data-step-indicator="5"><span>5</span> Email</div>
+        </div>
+
+        <div class="flow-panels">
+          <div class="flow-panel is-active" id="stepUrl">
+            <h2 class="title title--sm">Listing URL</h2>
+            <p class="lede lede--sm">We match known demo listings or generate a fair fallback so you always get a result.</p>
+            <form class="form" id="urlForm">
+              <label class="field">
+                <span class="field-label">Rental listing URL</span>
+                <input type="text" id="listingUrl" inputmode="url" autocomplete="url" placeholder="https://www.zillow.com/..." required />
+              </label>
+              <p class="hint">Sample listing URL is prefilled — <button type="button" class="link-inline" id="fillDemoUrl">reset to sample</button></p>
+              <button type="submit" class="btn btn-primary">Continue</button>
+            </form>
+          </div>
+
+          <div class="flow-panel" id="stepPayPreview" hidden>
+            <h2 class="title title--sm">Unlock preview — $3</h2>
+            <p class="lede lede--sm">Simulated Stripe checkout. No real charge.</p>
+            <div class="price-card">
+              <div>
+                <strong>Preview report</strong>
+                <p class="muted">Score snapshot, rent band, 3 signals</p>
+              </div>
+              <span class="price">$3</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="payPreviewBtn">Pay $3 (simulated)</button>
+          </div>
+
+          <div class="flow-panel" id="stepPreviewReport" hidden>
+            <h2 class="title title--sm">Preview report</h2>
+            <p class="lede lede--sm">Summary only — upgrade for neighborhood &amp; comps.</p>
+            <div class="report-shell" id="previewReportMount"></div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-secondary" id="upgradeBtn">Upgrade to full — $15</button>
+              <button type="button" class="btn btn-ghost" id="skipUpgradeBtn">Skip to email</button>
+            </div>
+          </div>
+
+          <div class="flow-panel" id="stepPayFull" hidden>
+            <h2 class="title title--sm">Full report — $15</h2>
+            <p class="lede lede--sm">Adds market context, comps, and checklist.</p>
+            <div class="price-card">
+              <div>
+                <strong>Full report</strong>
+                <p class="muted">Everything in preview + detail</p>
+              </div>
+              <span class="price">$15</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="payFullBtn">Pay $15 (simulated)</button>
+          </div>
+
+          <div class="flow-panel" id="stepFullReport" hidden>
+            <h2 class="title title--sm">Full report</h2>
+            <div class="report-shell report-shell--full" id="fullReportMount"></div>
+            <button type="button" class="btn btn-primary" id="toEmailBtn">Email this report</button>
+          </div>
+
+          <div class="flow-panel" id="stepEmail" hidden>
+            <h2 class="title title--sm">Email delivery</h2>
+            <p class="lede lede--sm">We’ll send HTML to your inbox (simulated for MVP).</p>
+            <form class="form" id="emailForm">
+              <label class="field">
+                <span class="field-label">Send to</span>
+                <input type="email" id="emailTo" value="demo@rentaliq.app" required />
+              </label>
+              <button type="submit" class="btn btn-primary">Send report</button>
+            </form>
+            <div class="toast-area" id="emailToast" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Payment modal -->
+  <div class="modal-backdrop" id="paymentModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+      <h3 id="paymentModalTitle" class="modal-title">Processing payment</h3>
+      <p class="muted" id="paymentModalSubtitle">Simulating Stripe…</p>
+      <div class="stripe-sim">
+        <div class="stripe-row"><span>Card</span><span>4242 ···· ···· 4242</span></div>
+        <div class="stripe-row"><span>Status</span><span id="stripeStatus" class="status-pill">Ready</span></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="paymentProgress"></div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-block" id="cancelPaymentBtn">Cancel</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>RentalIQ MVP — static demo · no backend</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
